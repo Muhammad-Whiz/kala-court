@@ -1,0 +1,411 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* ==========================================================================
+   KALA COURT DESIGN SYSTEM
+   Official colour tokens. Do not substitute these values.
+   ========================================================================== */
+
+:root {
+  /* Official Kala Court palette */
+  --kc-bg-canvas: #F9F8F6;
+  --kc-bg-surface: #F0EDE6;
+  --kc-bg-elevated: #FFFFFF;
+  --kc-bg-glass: rgba(249, 248, 246, 0.82);
+
+  --kc-ink-primary: #0C0D0F;
+  --kc-ink-secondary: #5A5D65;
+  --kc-ink-tertiary: #8A8D94;
+
+  --kc-border-subtle: #DFDCD2;
+  --kc-border-strong: #C7C3B7;
+
+  --kc-gold-primary: #9E7B3C;
+  --kc-gold-hover: #82632C;
+  --kc-gold-bright: #C8A45D;
+  --kc-gold-tint: rgba(158, 123, 60, 0.08);
+
+  --kc-emerald: #1E6B4B;
+  --kc-emerald-tint: rgba(30, 107, 75, 0.08);
+  --kc-amber: #B4691E;
+  --kc-amber-tint: rgba(180, 105, 30, 0.08);
+  --kc-crimson: #A03123;
+  --kc-crimson-tint: rgba(160, 49, 35, 0.08);
+
+  --kc-dark-canvas: #0C0D0F;
+  --kc-dark-surface: #16181D;
+  --kc-dark-border: rgba(255, 255, 255, 0.12);
+
+  /* Radii */
+  --kc-radius-sm: 10px;
+  --kc-radius-md: 16px;
+  --kc-radius-lg: 24px;
+  --kc-radius-pill: 9999px;
+
+  /* Motion */
+  --kc-ease-apple: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Shadows: restrained, never muddy */
+  --kc-shadow-card:
+    0 1px 2px rgba(12, 13, 15, 0.04),
+    0 12px 32px -8px rgba(12, 13, 15, 0.06);
+  --kc-shadow-pop:
+    0 2px 4px rgba(12, 13, 15, 0.05),
+    0 16px 40px -12px rgba(12, 13, 15, 0.12);
+
+  /* shadcn/ui variable mapping onto the Kala Court palette */
+  --background: var(--kc-bg-canvas);
+  --foreground: var(--kc-ink-primary);
+  --card: var(--kc-bg-elevated);
+  --card-foreground: var(--kc-ink-primary);
+  --popover: var(--kc-bg-elevated);
+  --popover-foreground: var(--kc-ink-primary);
+  --primary: var(--kc-gold-primary);
+  --primary-foreground: #FFFFFF;
+  --secondary: var(--kc-bg-surface);
+  --secondary-foreground: var(--kc-ink-primary);
+  --muted: var(--kc-bg-surface);
+  --muted-foreground: var(--kc-ink-secondary);
+  --accent: var(--kc-gold-tint);
+  --accent-foreground: var(--kc-gold-hover);
+  --destructive: var(--kc-crimson);
+  --destructive-foreground: #FFFFFF;
+  --border: var(--kc-border-subtle);
+  --input: var(--kc-border-strong);
+  --ring: var(--kc-gold-primary);
+  --chart-1: var(--kc-gold-primary);
+  --chart-2: var(--kc-emerald);
+  --chart-3: var(--kc-amber);
+  --chart-4: var(--kc-ink-secondary);
+  --chart-5: var(--kc-gold-bright);
+  --sidebar: var(--kc-bg-canvas);
+  --sidebar-foreground: var(--kc-ink-primary);
+  --sidebar-primary: var(--kc-gold-primary);
+  --sidebar-primary-foreground: #FFFFFF;
+  --sidebar-accent: var(--kc-gold-tint);
+  --sidebar-accent-foreground: var(--kc-gold-hover);
+  --sidebar-border: var(--kc-border-subtle);
+  --sidebar-ring: var(--kc-gold-primary);
+  --radius: 16px;
+}
+
+.dark {
+  --kc-bg-canvas: #0C0D0F;
+  --kc-bg-surface: #16181D;
+  --kc-bg-elevated: #1D2027;
+  --kc-bg-glass: rgba(12, 13, 15, 0.82);
+
+  --kc-ink-primary: #F3F1EC;
+  --kc-ink-secondary: #A8ABAF;
+  --kc-ink-tertiary: #7C7F85;
+
+  --kc-border-subtle: rgba(255, 255, 255, 0.12);
+  --kc-border-strong: rgba(255, 255, 255, 0.2);
+
+  --kc-gold-primary: #C8A45D;
+  --kc-gold-hover: #D9B877;
+  --kc-gold-tint: rgba(200, 164, 93, 0.12);
+
+  --background: var(--kc-bg-canvas);
+  --foreground: var(--kc-ink-primary);
+  --card: var(--kc-bg-elevated);
+  --card-foreground: var(--kc-ink-primary);
+  --popover: var(--kc-bg-elevated);
+  --popover-foreground: var(--kc-ink-primary);
+  --primary: var(--kc-gold-primary);
+  --primary-foreground: #0C0D0F;
+  --secondary: var(--kc-bg-surface);
+  --secondary-foreground: var(--kc-ink-primary);
+  --muted: var(--kc-bg-surface);
+  --muted-foreground: var(--kc-ink-secondary);
+  --accent: var(--kc-gold-tint);
+  --accent-foreground: var(--kc-gold-hover);
+  --border: var(--kc-border-subtle);
+  --input: var(--kc-border-strong);
+  --sidebar: var(--kc-bg-canvas);
+  --sidebar-foreground: var(--kc-ink-primary);
+  --sidebar-accent: var(--kc-gold-tint);
+}
+
+@theme inline {
+  /* Kala Court colour utilities */
+  --color-canvas: var(--kc-bg-canvas);
+  --color-surface: var(--kc-bg-surface);
+  --color-elevated: var(--kc-bg-elevated);
+  --color-ink: var(--kc-ink-primary);
+  --color-ink-secondary: var(--kc-ink-secondary);
+  --color-ink-tertiary: var(--kc-ink-tertiary);
+  --color-hairline: var(--kc-border-subtle);
+  --color-hairline-strong: var(--kc-border-strong);
+  --color-gold: var(--kc-gold-primary);
+  --color-gold-hover: var(--kc-gold-hover);
+  --color-gold-bright: var(--kc-gold-bright);
+  --color-gold-tint: var(--kc-gold-tint);
+  --color-verified: var(--kc-emerald);
+  --color-verified-tint: var(--kc-emerald-tint);
+  --color-pending: var(--kc-amber);
+  --color-pending-tint: var(--kc-amber-tint);
+  --color-crimson: var(--kc-crimson);
+  --color-crimson-tint: var(--kc-crimson-tint);
+  --color-dark-canvas: var(--kc-dark-canvas);
+  --color-dark-surface: var(--kc-dark-surface);
+  --color-dark-border: var(--kc-dark-border);
+  --color-glass: var(--kc-bg-glass);
+
+  /* Typography */
+  --font-sans: var(--font-app), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-display), Georgia, serif;
+  --font-app: var(--font-app), ui-sans-serif, system-ui, sans-serif;
+
+  /* shadcn mapping */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  --radius-sm: 10px;
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: 20px;
+  --radius-3xl: 24px;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+body {
+  background: var(--kc-bg-canvas);
+  color: var(--kc-ink-primary);
+  font-family: var(--font-app), ui-sans-serif, system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: rgba(158, 123, 60, 0.22);
+}
+
+/* ==========================================================================
+   Kala Court component utilities
+   ========================================================================== */
+
+.kc-transition {
+  transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.kc-lift {
+  transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.kc-lift:hover {
+  transform: translateY(-2px);
+}
+
+.kc-card {
+  background: var(--kc-bg-elevated);
+  border: 1px solid var(--kc-border-subtle);
+  border-radius: var(--kc-radius-md);
+  box-shadow: var(--kc-shadow-card);
+}
+
+.kc-panel {
+  background: var(--kc-bg-surface);
+  border: 1px solid var(--kc-border-subtle);
+  border-radius: var(--kc-radius-md);
+}
+
+.kc-dark-panel {
+  background: var(--kc-dark-canvas);
+  border: 1px solid var(--kc-dark-border);
+  border-radius: var(--kc-radius-lg);
+  color: #F3F1EC;
+}
+
+.kc-card-shadow {
+  box-shadow: var(--kc-shadow-card);
+}
+
+.kc-pop-shadow {
+  box-shadow: var(--kc-shadow-pop);
+}
+
+.eyebrow {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--kc-gold-primary);
+}
+
+.tnum {
+  font-variant-numeric: tabular-nums;
+}
+
+.kc-container {
+  width: 100%;
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-inline: clamp(20px, 5vw, 48px);
+}
+
+.kc-prose p {
+  max-width: 62ch;
+  color: var(--kc-ink-secondary);
+  line-height: 1.7;
+}
+
+/* Elegant hairline dividers */
+.hairline-t {
+  border-top: 1px solid var(--kc-border-subtle);
+}
+.hairline-b {
+  border-bottom: 1px solid var(--kc-border-subtle);
+}
+
+/* Slim scrollbars for long lists */
+.scroll-slim {
+  scrollbar-width: thin;
+  scrollbar-color: var(--kc-border-strong) transparent;
+}
+.scroll-slim::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.scroll-slim::-webkit-scrollbar-thumb {
+  background: var(--kc-border-strong);
+  border-radius: 9999px;
+}
+.scroll-slim::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* Gold link hover with subtle underline */
+.kc-link {
+  color: var(--kc-ink-primary);
+  text-decoration: none;
+  transition: color 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.kc-link:hover {
+  color: var(--kc-gold-primary);
+}
+
+/* Frosted glass header */
+.kc-glass-header {
+  background: var(--kc-bg-glass);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--kc-border-subtle);
+}
+
+/* Hero heading scale */
+.kc-hero-heading {
+  font-family: var(--font-display), Georgia, serif;
+  font-size: clamp(2.75rem, 5vw, 4.75rem);
+  font-weight: 400;
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+}
+
+.kc-section-heading {
+  font-family: var(--font-display), Georgia, serif;
+  font-size: clamp(2rem, 3.5vw, 3rem);
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+/* Status dots */
+.status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 9999px;
+  display: inline-block;
+}
+
+/* Keep dropdowns and sheets above the sticky header */
+.z-nav {
+  z-index: 50;
+}
+
+/* ==========================================================================
+   URDU TRANSLATION LAYER
+   Self-hosted Noto Nastaliq Urdu (Arabic subset) for the public website.
+   The SiteShell wrapper carries .locale-ur, lang="ur" and dir="rtl" when the
+   kala_locale cookie selects Urdu. The unicode-range below keeps the font
+   scoped to Arabic-script codepoints: Urdu glyphs render in Nastaliq while
+   Latin words, numbers and addresses fall back to the Inter app font.
+   ========================================================================== */
+
+@font-face {
+  font-family: 'Noto Nastaliq Urdu';
+  src: url('../fonts/NotoNastaliqUrdu-Arabic.woff2') format('woff2');
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF,
+    U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74,
+    U+FE76-FEFC;
+}
+
+.locale-ur {
+  font-family: 'Noto Nastaliq Urdu', var(--font-app), ui-sans-serif, system-ui,
+    sans-serif;
+}
+
+/* Nastaliq needs generous vertical rhythm; loosen prose and headings. */
+.locale-ur p {
+  line-height: 2;
+}
+
+.locale-ur .kc-hero-heading,
+.locale-ur .kc-section-heading {
+  line-height: 1.9;
+  letter-spacing: 0;
+}
+
+/* Letter-spaced uppercase eyebrows distort Nastaliq ligatures. */
+.locale-ur .eyebrow {
+  letter-spacing: 0;
+}

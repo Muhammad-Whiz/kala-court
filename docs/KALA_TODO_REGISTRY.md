@@ -1,0 +1,687 @@
+# KALA COURT: TODO REGISTRY
+
+Working task list for the complete Kala Court build. `[x]` complete, `[ ]` pending. Items marked planned carry their build stage and remain officially part of the product vision.
+
+**Totals: 624 tracked tasks, 360 completed in this build cycle.**
+
+## 01 Platform foundation (24 items, 24 complete)
+
+- [x] Save master directive into docs/
+- [x] Inspect existing repository, framework, database and integrations
+- [x] Define product architecture and module map
+- [x] Install libSQL client and Prisma driver adapter
+- [x] Configure Turso environment variables and .env.example
+- [x] Implement database client that switches between local file and Turso
+- [x] Design complete relational schema with 36 models
+- [x] Push schema to local database
+- [x] Verify Turso production connectivity
+- [x] Write seed script with real plans, areas, courts and research entries
+- [x] Seed subscription plans Bronze, Premium, Elite, Lawyer Pro, Lawyer Elite
+- [x] Seed 12 practice areas
+- [x] Seed 8 real Pakistani courts
+- [x] Seed research library with factual guides and dictionary
+- [x] Add postinstall prisma generate for serverless builds
+- [x] Root layout with brand metadata and fonts
+- [x] Self-host Instrument Serif and Inter woff2
+- [x] Add standalone-safe next config
+- [x] Set up middleware route protection
+- [x] Create document suite scaffold
+- [x] Define canonical status constants
+- [x] Write API response contract helpers
+- [x] Set up audit logging service
+- [x] Verify adapter against live database
+
+## 02 Design system (28 items, 28 complete)
+
+- [x] Write official colour tokens into globals.css
+- [x] Map Tailwind 4 theme colors for all Kala tokens
+- [x] Implement dark mode token remapping
+- [x] Typography: Instrument Serif display and Inter app setup
+- [x] Hero heading scale clamp implementation
+- [x] Section heading scale implementation
+- [x] Eyebrow label style
+- [x] Tabular numerals utility
+- [x] Radius system 10, 16, 24 and pill
+- [x] Card and panel elevation tokens with restrained shadows
+- [x] Apple-ease micro-interaction utilities with reduced-motion support
+- [x] Slim scrollbar styling for long lists
+- [x] Frosted glass header treatment
+- [x] Create monogram seal SVG identity
+- [x] Wordmark component with size and tone variants
+- [x] Public header with four links and single CTA
+- [x] Mobile navigation sheet
+- [x] Premium dark footer with four columns and legal disclaimer
+- [x] Site shell with sticky footer semantics
+- [x] Dashboard shell with role-aware sidebar
+- [x] Admin shell gating
+- [x] Status badge component with tinted statuses
+- [x] Empty state component
+- [x] Stat card component
+- [x] Page header component
+- [x] Generate hero courthouse photography
+- [x] Generate dark architecture photography
+- [x] Generate brass detail photography
+
+## 03 Public website (61 items, 52 complete)
+
+- [x] Homepage: editorial hero with Justice, with clarity
+- [x] Homepage: hero photography with caption band
+- [x] Homepage: dark portal showcase with honest labelled preview
+- [x] Homepage: platform introduction editorial section
+- [x] Homepage: 12 practice area cards
+- [x] Homepage: Kala OS bento with five systems
+- [x] Homepage: Kala Intelligence section with capability grid
+- [x] Homepage: Kala Vault dark section with integrity wording
+- [x] Homepage: how it works four steps
+- [x] Homepage: lawyer discovery preview from live data with honest empty state
+- [x] Homepage: pricing section from database plans
+- [x] Homepage: security and privacy section
+- [x] Homepage: international vision dark section with roadmap stages
+- [x] Homepage: FAQ accordion with eight honest answers
+- [x] About page with company story
+- [x] Our vision page with roadmap detail
+- [x] How it works page with platform walkthrough
+- [x] For individuals page
+- [x] For lawyers page
+- [x] For law firms page
+- [x] For legal institutions page with judicial separation policy
+- [x] Practice areas index with 12 anchors
+- [x] Find a lawyer page with search, filters and live directory
+- [x] Lawyer public profile page with credential display
+- [x] Pricing page with client and lawyer plans from database
+- [x] Kala Intelligence product page
+- [x] Kala Vault product page
+- [x] Legal resources hub page
+- [x] Knowledge library with live research browser
+- [x] Contact page with working message intake
+- [x] FAQ page
+- [x] Privacy policy page
+- [x] Terms and conditions page
+- [x] Security page published from the security model
+- [x] Login page with MFA challenge step
+- [x] Register page with client and lawyer tracks
+- [x] Forgot password page with honest email status
+- [x] Reset password page
+- [x] Verify email page with token confirmation
+- [x] 404 page in brand style
+- [x] Error boundary page in brand style
+- [x] Metadata and OG tags for public pages
+- [x] Responsive verification for all public pages
+- [x] Keyboard accessibility pass on public pages
+- [x] Mobile menu on all public pages
+- [x] Footer sticky on short and long pages
+- [x] No em dash audit across public copy
+- [x] No fabricated statistics or testimonials audit
+- [x] Urdu language toggle for public site
+- [x] Public court directory page at /courts from seeded reference data
+- [x] Court jurisdiction information display with level grouping and province coverage
+- [x] Public courts API endpoint with level and province filters
+- [ ] Arabic RTL layouts for public site (planned)
+- [ ] Public lawyer directory pagination at scale (planned)
+- [ ] SEO sitemap and robots for public routes (planned)
+- [ ] Blog and public articles CMS section (planned)
+- [ ] Legal webinars and events listing (planned)
+- [ ] Client legal literacy course pages (planned)
+- [ ] Careers page (planned)
+- [ ] Press kit page (planned)
+- [ ] Country landing pages for GCC and UK (planned)
+
+## 04 Authentication and security (47 items, 28 complete)
+
+- [x] Registration endpoint with role restriction to CLIENT and LAWYER
+- [x] Lawyer slug generation with collision handling
+- [x] Automatic verification request for lawyer signups
+- [x] Email verification token flow with hashed tokens
+- [x] Login endpoint with generic failure responses
+- [x] Session creation with server-side session records
+- [x] HttpOnly secure cookie session tokens
+- [x] Logout with session revocation
+- [x] Me endpoint with entitlements
+- [x] Password strength policy with regex checks
+- [x] Forgot password with enumeration-safe response
+- [x] Password reset with all-session revocation
+- [x] Password change for signed-in users
+- [x] TOTP MFA secret generation
+- [x] TOTP QR enrolment endpoint
+- [x] TOTP enable verification
+- [x] TOTP disable with password confirmation
+- [x] MFA challenge token at login
+- [x] MFA verify-login endpoint
+- [x] Device session listing endpoint
+- [x] Session revocation single and all-others
+- [x] Middleware protection for dashboard and admin
+- [x] Audit entries for auth events
+- [x] Resend verification endpoint
+- [x] Settings security page with MFA enrolment UI
+- [x] Settings sessions page with revoke controls
+- [x] Settings profile page with country and city
+- [x] Email provider interface with honest not-connected status
+- [ ] OAuth providers (planned)
+- [ ] SMS OTP second factor (planned)
+- [ ] Passkeys (planned)
+- [ ] Device fingerprint display names (planned)
+- [ ] Login attempt throttling per IP with lockout (planned)
+- [ ] Email change flow with re-verification (planned)
+- [ ] Account deletion with confirmation (planned)
+- [ ] Data export request (planned)
+- [ ] Session expiry rolling refresh (planned)
+- [ ] CSRF hardening for state-changing requests (planned)
+- [ ] Upload malware scanning integration (planned)
+- [ ] SOC2 style audit export (planned)
+- [ ] Legal hold workflow for institutional users (planned)
+- [ ] Judicial account provisioning console (planned)
+- [ ] Firm admin role management UI (planned)
+- [ ] Institution sub-account management (planned)
+- [ ] Verification of client KYC identity (planned)
+- [ ] Digital client signature capture (planned)
+- [ ] Two person integrity for admin actions (planned)
+
+## 05 Client OS (57 items, 31 complete)
+
+- [x] Client dashboard overview with stats and entitlements
+- [x] Client overview upcoming hearings and deadlines widgets
+- [x] Client onboarding with profile fields
+- [x] My matters list with status filters
+- [x] Matter creation with plan quota enforcement
+- [x] Matter reference numbers KC-YY-XXXXXX
+- [x] Matter detail room with tabbed workspace
+- [x] Matter timeline events
+- [x] Matter hearings management
+- [x] Matter deadlines with status tracking
+- [x] Matter tasks with assignment
+- [x] Matter participants permissions
+- [x] Matter closure and archival
+- [x] Case stage tracking across seven statuses
+- [x] Matter status notifications
+- [x] Find lawyers page with directory search
+- [x] Lawyer comparison list
+- [x] Consultation request flow
+- [x] Consultation tracking for clients
+- [x] Engagement proposals and acceptance
+- [x] Client documents page with upload and folders
+- [x] Client evidence vault page
+- [x] Client messages page
+- [x] Client calendar page
+- [x] Client Kala Intelligence page
+- [x] Client legal library page
+- [x] Client billing page with plan and invoices
+- [x] Client profile page
+- [x] Client settings page
+- [ ] Family and dependent profiles (planned)
+- [ ] Emergency legal contacts (planned)
+- [ ] Authorized representatives management (planned)
+- [ ] Personal legal history timeline (planned)
+- [ ] Multiple nationality support fields (planned)
+- [ ] Case preparation checklists (planned)
+- [ ] Personal legal notes (planned)
+- [ ] Voice-to-text case notes (planned)
+- [ ] Meeting preparation assistant (planned)
+- [ ] Weekly legal activity summary email (planned)
+- [ ] Weekly summary dashboard widget (planned)
+- [ ] Smart reminder configuration (planned)
+- [ ] Personal document organizer views (planned)
+- [ ] Legal literacy progress tracking (planned)
+- [x] Notification center with read states
+- [x] Notification service wired into consultations, engagements, messages, hearings, deadlines, verification decisions and subscription activation
+- [ ] Notification preferences (planned)
+- [ ] Appointment reschedule self-service (planned)
+- [ ] Consultation reschedule self-service (planned)
+- [ ] Matter cloning for repeated case types (planned)
+- [ ] Matter templates library (planned)
+- [ ] Client side document request list to lawyer (planned)
+- [ ] Billing dispute initiation (planned)
+- [ ] Refund request workflow (planned)
+- [ ] Multi-matter dashboard grouping (planned)
+- [ ] Archive search (planned)
+- [ ] Client satisfaction survey after closure (planned)
+- [ ] Mobile dashboard polish pass (planned)
+
+## 06 Lawyer OS (53 items, 26 complete)
+
+- [x] Lawyer practice overview dashboard
+- [x] Lawyer matters portfolio
+- [x] Client relationship list
+- [x] Consultation inbox with accept and decline
+- [x] Consultation fee enforcement from profile
+- [x] Engagement proposals to clients
+- [x] Engagement lifecycle management
+- [x] Lawyer calendar with hearings and appointments
+- [x] Lawyer tasks page
+- [x] Task assignment to clients
+- [x] Document drafting workspace with upload
+- [x] Document version upload for lawyers
+- [x] Evidence review with chain of custody view
+- [x] Lawyer messages page
+- [x] Lawyer Intelligence access with lawyer quotas
+- [x] Lawyer research workspace
+- [x] Professional profile editor
+- [x] Availability editor with weekly schedule
+- [x] Accepting clients toggle
+- [x] Billing page with lawyer invoices
+- [x] Invoice creation toward clients
+- [x] Time tracking entries on matters
+- [x] Practice analytics with matter funnel
+- [x] Reviews received page
+- [x] Lawyer verification submission status page
+- [x] Credential upload for bar verification
+- [ ] Team collaboration seats management (planned)
+- [ ] Paralegal delegation workflow (planned)
+- [ ] Law firm org account creation (planned)
+- [ ] Multi branch firm management (planned)
+- [ ] Firm level subscription billing (planned)
+- [ ] Firm audit dashboard (planned)
+- [ ] Case handover management (planned)
+- [ ] Case strategy workspaces (planned)
+- [ ] Shared research folders (planned)
+- [ ] Meeting transcripts with consent (planned)
+- [ ] Client intake forms builder (planned)
+- [ ] Court filing deadline presets per forum (planned)
+- [ ] Conflict of interest screening checklist (planned)
+- [ ] Fee quotations beyond consultations (planned)
+- [ ] Retainer balance tracking (planned)
+- [ ] Lawyer performance leaderboard opt-in (planned)
+- [ ] Document template library per practice area (planned)
+- [ ] Bilingual drafting assistant Urdu (planned)
+- [ ] Calendar sync with iCal export (planned)
+- [ ] Time tracking timers with live sessions (planned)
+- [ ] Expense tracking per matter (planned)
+- [ ] Lawyer referral network (planned)
+- [ ] Witness preparation workspace (planned)
+- [ ] Deposition preparation tools (planned)
+- [ ] Court cause list integration (planned)
+- [ ] Practice reporting exports CSV (planned)
+- [ ] Mobile practice polish pass (planned)
+
+## 07 Kala Network (40 items, 22 complete)
+
+- [x] Global lawyer directory with filters
+- [x] Search by practice area
+- [x] Search by city and country
+- [x] Search by language
+- [x] Verified badge display rules
+- [x] Public lawyer profile pages
+- [x] Experience and education display
+- [x] Published consultation fees
+- [x] Fee structure display hourly fixed retainer
+- [x] Consultation booking workflow with status
+- [x] Lawyer acceptance and decline
+- [x] Hiring engagement proposal workflow
+- [x] Matter creation from accepted engagement
+- [x] Reviews submission by clients with matters
+- [x] Review moderation pending default
+- [x] Rating aggregation on lawyer profiles
+- [x] Lawyer response to reviews
+- [x] Verification request submission
+- [x] Bar credential records per lawyer
+- [x] Admin verification queue
+- [x] Approve and reject with notes
+- [x] Verification seal assignment
+- [ ] Law firm profiles (planned)
+- [ ] Multiple lawyer collaboration on one matter (planned)
+- [ ] Cross-border legal assistance directory (planned)
+- [ ] Immigration legal services directory (planned)
+- [ ] Country specific verification requirements table (planned)
+- [ ] Professional achievement badges (planned)
+- [ ] Specialisation endorsement badges (planned)
+- [ ] Lawyer professional networking feed (planned)
+- [ ] Client feedback forms after closure (planned)
+- [ ] Complaint process against professionals (planned)
+- [ ] Fraud detection heuristics (planned)
+- [ ] Suspicious account activity alerts (planned)
+- [ ] Engagement agreement template generation (planned)
+- [ ] Consultation no-show policy tracking (planned)
+- [ ] Lawyer availability slot booking grid (planned)
+- [ ] Video consultation room (planned)
+- [ ] Voice call room (planned)
+- [ ] Directory SEO structured data (planned)
+
+## 08 Kala Matters (33 items, 18 complete)
+
+- [x] Automatic case reference numbers
+- [x] Case overview dashboard per matter
+- [x] Case stage tracking
+- [x] Court hearing calendar entries
+- [x] Hearing outcomes and adjournments
+- [x] Case deadlines with categories
+- [x] Deadline missed detection
+- [x] Case history and timeline
+- [x] Case status notifications to participants
+- [x] Case closure workflow with closure note
+- [x] Archival with retention
+- [x] Matter documents binding
+- [x] Matter evidence binding
+- [x] Matter conversation binding
+- [x] Matter invoices binding
+- [x] Matter research binding
+- [x] Matter fees and engagement binding
+- [x] Matter opposing party and court fields
+- [ ] Matter permission granular editor (planned)
+- [ ] Court filing deadline tracking integrations (planned)
+- [ ] Public case status integration hooks (planned)
+- [ ] Official court data integration points (planned)
+- [ ] Multi jurisdiction matters with country field rules (planned)
+- [ ] Case strength assessment widget (planned)
+- [ ] Evidence completeness score (planned)
+- [ ] Legal risk assessment (planned)
+- [ ] Similar case discovery assist (planned)
+- [ ] Opposing argument identification (planned)
+- [ ] Legal strategy comparison (planned)
+- [ ] Procedural deadline risk alerts (planned)
+- [ ] Outcome scenario estimates with uncertainty ranges (planned)
+- [ ] Case handover summary generation (planned)
+- [ ] Chronology auto-generation from events (planned)
+
+## 09 Kala Vault (38 items, 18 complete)
+
+- [x] Access-controlled document storage with database controls
+- [x] Document upload with 10 MB cap and MIME validation
+- [x] SHA-256 hashing on upload
+- [x] Hash re-verification endpoint
+- [x] Evidence uploads photo video audio PDF
+- [x] Evidence timestamps and metadata
+- [x] Chain-of-custody event recording
+- [x] Chain-of-custody export report
+- [x] Evidence lock status
+- [x] Case-specific folders with nested tree
+- [x] Document version history with upload
+- [x] Version access via download and re-upload
+- [x] Expiring share links with view limits
+- [x] Share link revocation
+- [x] Access permissions per matter participants
+- [x] Storage usage dashboard
+- [x] Plan storage quota enforcement
+- [x] Document archive and restore
+- [ ] Client-side encryption with key recovery (planned)
+- [ ] Authorized AI access controls for encrypted files (planned)
+- [ ] Backup policy automation (planned)
+- [ ] Evidence authenticity attestation third party (planned)
+- [ ] Watermarking on share view (planned)
+- [ ] OCR text extraction (planned)
+- [ ] Video frame thumbnails (planned)
+- [ ] Audio transcription (planned)
+- [ ] Document recovery trash with retention (planned)
+- [ ] Bulk operations on documents (planned)
+- [ ] Evidence tagging system (planned)
+- [ ] Evidence location geotag fields (planned)
+- [ ] Witness statement recording module (planned)
+- [ ] Export bundle ZIP with integrity manifest (planned)
+- [ ] Retention policy configuration per matter (planned)
+- [ ] Legal hold freeze (planned)
+- [ ] Audit trail search for vault events (planned)
+- [ ] Storage add-on purchase (planned)
+- [ ] Two factor confirmation for evidence deletion (planned)
+- [ ] File encryption key rotation (planned)
+
+## 10 Kala Intelligence (34 items, 18 complete)
+
+- [x] Provider-independent AI adapter
+- [x] Z.ai provider implementation server side only
+- [x] Legal assistant chat with conversations
+- [x] Conversation history and titles
+- [x] Jurisdiction-aware system prompts
+- [x] Information versus advice distinction in prompts
+- [x] Anti-fabrication citation instructions
+- [x] Source citations structure in responses
+- [x] Research limitations display
+- [x] Document summarization tool
+- [x] Clause detection tool
+- [x] Document comparison tool
+- [x] Chronology generation tool
+- [x] Legal argument preparation tool
+- [x] Legal notice drafting tool
+- [x] AI usage metering per query
+- [x] Plan AI quota enforcement
+- [x] Usage dashboard showing quota
+- [ ] Case law research with verified sources (planned)
+- [ ] Legislation research database linking (planned)
+- [ ] Retrieval augmented generation over library (planned)
+- [ ] Contract risk scanner score (planned)
+- [ ] Clause negotiation assistant (planned)
+- [ ] Autonomous research agent with steps (planned)
+- [ ] Evidence organizer AI (planned)
+- [ ] Timeline reconstruction AI from documents (planned)
+- [ ] Cross-document comparison across vault (planned)
+- [ ] Deposition preparation assistant (planned)
+- [ ] Witness question generator (planned)
+- [ ] Argument simulator red team mode (planned)
+- [ ] Case preparation assistant per matter (planned)
+- [ ] Urdu language AI interface (planned)
+- [ ] Arabic language AI interface (planned)
+- [ ] AI cost analytics for admins (planned)
+
+## 11 Confidential communication (20 items, 9 complete)
+
+- [x] Conversation model with participants
+- [x] Client-lawyer conversation creation on matter
+- [x] Messages with timestamps and sender
+- [x] Short-polling sync for serverless compatibility
+- [x] Read receipts via lastReadAt
+- [x] Unread badge counts
+- [x] Conversation list ordering by last message
+- [x] Message search within conversations
+- [x] Document attachment linking in messages
+- [ ] End-to-end encrypted messaging upgrade (planned)
+- [ ] Secure voice calls (planned)
+- [ ] Secure video consultations (planned)
+- [ ] Private group case discussions (planned)
+- [ ] Disappearing messages with retention controls (planned)
+- [ ] Typing indicators (planned)
+- [ ] Message edit and delete (planned)
+- [ ] Communication audit records export (planned)
+- [ ] Support conversations with admin (planned)
+- [ ] Push notifications for new messages (planned)
+- [ ] Email notification digests (planned)
+
+## 12 Calendar and time (15 items, 7 complete)
+
+- [x] Calendar page with month view
+- [x] Hearings rendering on calendar
+- [x] Appointments rendering
+- [x] Deadlines rendering
+- [x] Appointment creation client-lawyer
+- [x] Appointment status flow
+- [x] Today and upcoming sidebar
+- [ ] Smart reminders engine (planned)
+- [ ] Reminder email delivery (planned)
+- [ ] Court holiday calendars per province (planned)
+- [ ] Recurring events (planned)
+- [ ] Calendar export ICS (planned)
+- [ ] External calendar sync Google (planned)
+- [ ] Conflict detection double booking (planned)
+- [ ] Timezone picker per event (planned)
+
+## 13 Billing and revenue (38 items, 18 complete)
+
+- [x] Subscription plan catalog in database
+- [x] Client plans Bronze Premium Elite with official pricing
+- [x] Lawyer plans Professional and Elite
+- [x] Entitlement system parsing plan limits
+- [x] Matter quota enforcement
+- [x] Document quota enforcement
+- [x] Storage quota enforcement
+- [x] AI query quota enforcement
+- [x] Subscription activation endpoint
+- [x] Invoice generation on subscription
+- [x] Invoice numbering INV-YYYYMM-XXXXX
+- [x] Billing history page
+- [x] Plan change with cycle notes
+- [x] Cancellation with period end handling
+- [x] Payment provider interface awaiting credentials
+- [x] Payment records with method and status
+- [x] Payment pending provider state honest display
+- [x] Multi-currency fields with PKR default
+- [ ] Stripe integration for cards (planned)
+- [ ] JazzCash integration for Pakistan (planned)
+- [ ] EasyPaisa integration for Pakistan (planned)
+- [ ] Bank transfer instructions flow (planned)
+- [ ] Webhook handling for payment events (planned)
+- [ ] Refund management flow (planned)
+- [ ] Payment dispute management (planned)
+- [ ] Recurring billing automation (planned)
+- [ ] Dunning for failed renewals (planned)
+- [ ] Tax invoicing fields FBR NTN (planned)
+- [ ] Enterprise invoicing with PO numbers (planned)
+- [ ] API subscription product (planned)
+- [ ] Storage add-on purchase (planned)
+- [ ] AI credit packs (planned)
+- [ ] White label licensing product (planned)
+- [ ] Marketplace transaction fee accounting (planned)
+- [ ] Lawyer payout ledger (planned)
+- [ ] Financial reporting exports (planned)
+- [ ] Trial period support (planned)
+- [ ] Coupon codes (planned)
+
+## 14 Legal research (16 items, 8 complete)
+
+- [x] Research library with type and jurisdiction filters
+- [x] Legal dictionary entries
+- [x] Procedure guides with verification notes
+- [x] Statute reference entries with real names
+- [x] Full text search across library
+- [x] Saved research collections
+- [x] Collection add and remove items
+- [x] Matter-linked research items
+- [ ] Citation explorer with references (planned)
+- [ ] Legal terminology translation (planned)
+- [ ] Journal library partnerships (planned)
+- [ ] Public knowledge articles CMS (planned)
+- [ ] Community legal Q&A (planned)
+- [ ] Judgment database partnerships (planned)
+- [ ] Country specific legislation portals (planned)
+- [ ] International library expansion beyond Pakistan (planned)
+
+## 15 Admin and enterprise (31 items, 11 complete)
+
+- [x] Admin console shell with gating
+- [x] Platform overview with counts
+- [x] Users management with search
+- [x] User suspension and activation
+- [x] Lawyers directory view
+- [x] Verification queue with approve reject
+- [x] Verification notes and audit trail
+- [x] Matters oversight view
+- [x] Subscriptions overview
+- [x] Payments overview with honest pending provider state
+- [x] Audit log viewer with filters
+- [ ] Content management for research sources (planned)
+- [ ] Legal data management console (planned)
+- [ ] Integrations configuration console (planned)
+- [ ] System settings console (planned)
+- [ ] Organization accounts management (planned)
+- [ ] Role based access editor (planned)
+- [ ] Developer API key issuance (planned)
+- [ ] Developer API documentation portal (planned)
+- [ ] Third party integration webhooks (planned)
+- [ ] Custom institutional workflows builder (planned)
+- [ ] White label workspace theming (planned)
+- [ ] Enterprise analytics reports (planned)
+- [ ] Platform revenue dashboard (planned)
+- [ ] Support ticket inbox (planned)
+- [ ] Broadcast announcements (planned)
+- [ ] Feature flags console (planned)
+- [ ] Data residency configuration (planned)
+- [ ] Export all data for an account (planned)
+- [ ] Impersonation with consent and audit (planned)
+- [ ] Bulk email via provider when connected (planned)
+
+## 16 Internationalization (19 items, 8 complete)
+
+- [x] Multi-jurisdiction fields on users and matters
+- [x] Country field on profiles and matters
+- [x] Currency fields with PKR default
+- [x] English interface complete baseline
+- [x] Urdu translation layer
+- [ ] Arabic translation layer (planned)
+- [x] RTL layout support
+- [x] Language preference storage
+- [x] Self-hosted Noto Nastaliq Urdu typography with Arabic subset unicode range
+- [ ] Country specific currency formatting (planned)
+- [ ] Country specific date formats (planned)
+- [ ] Localized subscriptions pricing (planned)
+- [ ] Local legal terminology packs (planned)
+- [ ] Country specific lawyer verification configs (planned)
+- [ ] Multilingual client interfaces (planned)
+- [ ] International document translation service hook (planned)
+- [ ] Tax localization per country (planned)
+- [ ] Compliance configuration per country (planned)
+- [ ] Language preference storage (planned)
+- [ ] Locale aware AI responses (planned)
+
+## 17 Quality assurance (24 items, 12 complete)
+
+- [x] ESLint clean pass
+- [x] Dev server runtime error audit
+- [x] Homepage render verification in browser
+- [x] Registration end to end verification
+- [x] Login end to end verification
+- [x] Matter creation verification
+- [x] Document upload verification
+- [x] AI chat verification
+- [x] Messaging verification
+- [x] Admin verification flow
+- [x] Responsive layout audit mobile and desktop
+- [x] Footer sticky audit
+- [ ] Automated end to end test suite (planned)
+- [ ] Load test at 1000 concurrent sessions (planned)
+- [ ] Accessibility audit WCAG AA (planned)
+- [ ] Performance budget LCP under 2.5s (planned)
+- [ ] Cross browser audit Safari Firefox (planned)
+- [ ] Visual regression snapshots (planned)
+- [ ] Unit tests for entitlements (planned)
+- [ ] Contract tests for API (planned)
+- [ ] Security penetration review (planned)
+- [ ] UAT with first ten pilot users (planned)
+- [ ] Beta feedback inbox (planned)
+- [ ] Error tracking with Sentry (planned)
+
+## 18 Deployment and operations (30 items, 10 complete)
+
+- [x] Push schema to Turso production database
+- [x] Seed Turso production database
+- [x] Create private GitHub repository
+- [x] Push code to GitHub main branch
+- [x] Create Vercel project kalacourt
+- [x] Configure Turso env vars on Vercel
+- [x] Configure AUTH secret on Vercel
+- [x] Production deployment to kalacourt.vercel.app
+- [x] Verify live URL renders homepage
+- [x] Verify live registration and login
+- [ ] Custom domain DNS configuration (planned)
+- [ ] Vercel analytics activation (planned)
+- [ ] Speed insights activation (planned)
+- [ ] Turso backup schedule verification (planned)
+- [ ] Staging environment branch (planned)
+- [ ] Preview deployments on PRs (planned)
+- [ ] CI lint and typecheck on push (planned)
+- [ ] Uptime monitoring (planned)
+- [ ] Error monitoring wiring (planned)
+- [ ] Log retention policy (planned)
+- [ ] Incident runbook document (planned)
+- [ ] Rollback procedure drill (planned)
+- [ ] Secret rotation procedure (planned)
+- [ ] Dependency update automation (planned)
+- [ ] License compliance audit (planned)
+- [ ] Terms and privacy hosted final review by counsel (planned)
+- [ ] Cookie consent where required (planned)
+- [ ] GDPR data processing addendum templates (planned)
+- [ ] Email provider connection and DKIM (planned)
+- [ ] Payment provider production credentials (planned)
+
+## 19 Documentation (16 items, 12 complete)
+
+- [x] Master blueprint
+- [x] Architecture document
+- [x] Design system document
+- [x] Security model document
+- [x] Feature registry with 200 features
+- [x] Database schema document
+- [x] API documentation
+- [x] Development log
+- [x] Deployment log
+- [x] Changelog
+- [x] Todo registry this file
+- [x] README with setup and env vars
+- [ ] User guide for clients (planned)
+- [ ] User guide for lawyers (planned)
+- [ ] Admin runbook (planned)
+- [ ] API reference for partners (planned)
